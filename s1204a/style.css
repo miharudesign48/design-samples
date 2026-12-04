@@ -227,6 +227,9 @@ section.block.mist { background: var(--mist); }
   .wrap { padding: 0 20px; }
   .gnav { display: none; }
   .menu-btn { display: inline-block; font: inherit; font-size: 13px; background: none; border: 1px solid var(--rule); padding: 8px 14px; color: var(--ink); }
+  .gnav.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 4px 20px 12px; box-shadow: 0 8px 16px rgba(37,32,45,.08); }
+  .gnav.open a { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .gnav.open a:last-child { border-bottom: 0; }
   .hero { grid-template-columns: 1fr; }
   .hero-copy { padding: 56px 20px 48px; }
   .hero-map { padding: 40px 20px; }

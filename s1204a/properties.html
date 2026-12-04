@@ -15,13 +15,13 @@
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="index.html"><b>NEST</b><small>Global Real Estate Network</small></a>
-    <nav class="gnav" aria-label="メインメニュー">
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
       <a href="properties.html" aria-current="page">店舗物件を探す</a>
       <a href="company.html">サービス・会社案内</a>
       <a href="contact.html">お問い合わせ</a>
       <a class="tel" href="tel:0366650950">03-6665-0950</a>
     </nav>
-    <button class="menu-btn" type="button">メニュー</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav" onclick="var n=document.getElementById('gnav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'閉じる':'メニュー'">メニュー</button>
   </div>
 </header>
 
