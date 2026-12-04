@@ -1,0 +1,312 @@
+/* ペンライ株式会社様　提案用サンプル（2版：A-2「白磁と臙脂」）
+   色・書体はここだけで変えられます */
+:root {
+  --paper: #ffffff;
+  --porcelain: #f6f4f1;   /* 白磁 */
+  --porcelain2: #ece8e2;  /* 白磁の影 */
+  --rule: #e4dfd8;
+  --ink: #2a2226;         /* 墨 */
+  --ink3: #4a3f43;
+  --muted: #776b6f;
+  --enji: #8b2c3c;        /* 臙脂 */
+  --enji-deep: #6e1f2d;
+  --enji-pale: #f4e8ea;
+  --gold: #a88a5c;        /* 古い金（線と印だけ） */
+  --serif: "Shippori Mincho B1", serif;
+  --sans: "Zen Kaku Gothic New", sans-serif;
+  --w: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--porcelain); font-size: 16px; line-height: 1.9; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: var(--enji); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, label:focus-within { outline: 2px solid var(--enji); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 800; margin: 0; line-height: 1.5; letter-spacing: .02em; }
+p { margin: 0 0 1em; }
+.wrap { max-width: var(--w); margin: 0 auto; padding: 0 32px; }
+
+/* 提案用の帯 */
+.sample-bar { background: var(--ink); color: #eee6e8; font-size: 12.5px; text-align: center; padding: 6px 16px; line-height: 1.6; }
+
+/* 蓬莱の丸い印 */
+.mark { display: inline-flex; width: 42px; height: 42px; border: 1.5px solid var(--enji); color: var(--enji); border-radius: 50%; font-family: var(--serif); font-weight: 700; font-size: 12.5px; line-height: 1.15; align-items: center; justify-content: center; text-align: center; }
+
+/* ヘッダー */
+.site-head { background: var(--porcelain); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--rule); }
+.site-head .wrap { display: flex; align-items: center; gap: 28px; height: 70px; }
+.logo { text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 12px; margin-right: auto; }
+.logo b { font-family: var(--serif); font-size: 21px; letter-spacing: .3em; font-weight: 700; }
+.logo small { font-size: 11.5px; color: var(--muted); }
+.gnav { display: flex; gap: 26px; font-size: 14px; }
+.gnav a { color: var(--ink3); text-decoration: none; padding: 4px 0; }
+.gnav a:hover, .gnav a[aria-current="page"] { color: var(--enji); }
+.gnav .en { color: var(--muted); }
+.btn { display: inline-block; font-size: 14px; font-weight: 700; text-decoration: none; padding: 12px 26px; border-radius: 999px; border: 1px solid transparent; line-height: 1.4; cursor: pointer; font-family: var(--sans); }
+.btn-wine { background: var(--enji); color: #fff; }
+.btn-wine:hover { background: var(--enji-deep); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-line { color: var(--enji); border-color: var(--enji); background: none; }
+.btn-white { background: #fff; color: var(--ink); }
+.site-head .btn { padding: 9px 20px; font-size: 13px; }
+
+/* 仮の画像の枠（img/ に画像を置くと表示される。無いときは色の面） */
+.ph { background-color: #8a7b74; background-image: linear-gradient(150deg, #a3948b, #5b4a44); background-size: cover; background-position: center; position: relative; }
+.ph::after { content: "仮の画像です"; position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: rgba(255,255,255,.9); background: rgba(42,34,38,.45); padding: 1px 8px; }
+.ph-hero { background-image: url(img/hero.jpg), radial-gradient(ellipse 22% 40% at 66% 50%, rgba(150,40,55,.8), rgba(150,40,55,0) 70%), radial-gradient(ellipse 45% 28% at 60% 85%, rgba(230,210,180,.45), rgba(230,210,180,0) 70%), linear-gradient(160deg, #3a302c 0%, #1e1816 100%); }
+.ph-wine { background-image: url(img/wine-table.jpg), radial-gradient(circle at 34% 42%, rgba(240,235,225,.85) 0 16%, rgba(240,235,225,0) 17%), radial-gradient(circle at 68% 60%, rgba(140,35,50,.85) 0 8%, rgba(140,35,50,0) 9%), linear-gradient(135deg, #8a7a6a, #5a4c40); }
+.ph-repour { background-image: url(img/repour-hand.jpg), linear-gradient(150deg, #b5a89e, #6d6058); }
+.ph-w1 { background-image: url(img/wine-1.jpg), radial-gradient(ellipse 16% 38% at 50% 58%, #5a2230 0 98%, rgba(0,0,0,0) 100%), linear-gradient(180deg, #f1eee8, #ddd7cd); }
+.ph-w2 { background-image: url(img/wine-2.jpg), radial-gradient(ellipse 16% 38% at 50% 58%, #c2ad74 0 98%, rgba(0,0,0,0) 100%), linear-gradient(180deg, #f1eee8, #ddd7cd); }
+.ph-w3 { background-image: url(img/wine-3.jpg), radial-gradient(ellipse 16% 38% at 50% 58%, #3e1620 0 98%, rgba(0,0,0,0) 100%), linear-gradient(180deg, #f1eee8, #ddd7cd); }
+.ph-w4 { background-image: url(img/wine-4.jpg), radial-gradient(ellipse 16% 38% at 50% 58%, #d3c290 0 98%, rgba(0,0,0,0) 100%), linear-gradient(180deg, #f1eee8, #ddd7cd); }
+.ph-w1::after, .ph-w2::after, .ph-w3::after, .ph-w4::after { background: rgba(255,255,255,.8); color: var(--ink3); }
+.ph-staff { background-image: url(img/restaurant.jpg), linear-gradient(150deg, #6b5a52, #2b2427); }
+.ph-office { background-image: url(img/office.jpg), linear-gradient(150deg, #9c9089, #5b514c); }
+
+/* 最初の画面：写真を全面に、白磁の板に文字 */
+.hero { min-height: 640px; display: flex; align-items: flex-end; position: relative; overflow: hidden; }
+.hero .ph::after { display: none; }
+.hero-bg { position: absolute; inset: 0; animation: settle 2.4s ease-out both; }
+@keyframes settle { from { transform: scale(1.05); } to { transform: scale(1); } }
+.hero .wrap { position: relative; width: 100%; padding-top: 80px; padding-bottom: 56px; }
+.hero-panel { background: var(--porcelain); max-width: 520px; padding: 38px 40px 40px; }
+.hero-panel .mark { margin-bottom: 16px; }
+.hero-title { font-size: 38px; line-height: 1.5; margin-bottom: 16px; }
+.hero-lead { font-size: 15px; color: var(--ink3); margin: 0 0 24px; }
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-note { position: absolute; right: 20px; bottom: 14px; font-size: 11px; color: rgba(255,255,255,.7); }
+
+/* 写真と文字を左右に並べる帯（トップ） */
+.duo { display: block; }
+.duo-item { display: grid; grid-template-columns: 1fr 1fr; text-decoration: none; color: inherit; background: var(--porcelain); }
+.duo-item:nth-child(even) .ph { order: 2; }
+.duo-item .ph { min-height: 380px; }
+.duo-item .t { padding: 56px 64px; display: flex; flex-direction: column; justify-content: center; max-width: 600px; }
+.duo-item h2 { font-size: 28px; margin-bottom: 14px; }
+.duo-item p { color: var(--ink3); font-size: 15px; }
+.duo-item .more { color: var(--enji); font-size: 14px; font-weight: 700; align-self: flex-start; padding-bottom: 2px; border-bottom: 1px solid var(--gold); }
+.duo-item:hover h2 { color: var(--enji); }
+
+/* セクション */
+.sec { padding: 96px 0; }
+.sec-sand { background: var(--paper); }
+.sec-ink { background: var(--porcelain2); }
+.sec-head { margin-bottom: 44px; max-width: 40em; }
+.sec-head h2 { font-size: 30px; margin-bottom: 12px; }
+.sec-head p { color: var(--muted); margin: 0; }
+
+/* 仕入れる・出す・売り切る（順番がある流れ） */
+.flow3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0; margin: 0; }
+.flow3 li { list-style: none; background: var(--porcelain); padding: 28px 28px 12px; }
+.flow3 .verb { font-family: var(--serif); font-weight: 800; font-size: 24px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.flow3 .verb small { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--enji); color: var(--enji); font-size: 15px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); }
+.flow3 p { color: var(--ink3); font-size: 15px; }
+.tag-kari { display: inline-block; font-size: 11px; color: var(--enji); border: 1px solid var(--enji); padding: 0 6px; line-height: 1.6; margin-left: 6px; vertical-align: 2px; font-family: var(--sans); font-weight: 500; border-radius: 3px; }
+
+/* お取引の流れ */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0; margin: 0; counter-reset: s; }
+.steps li { list-style: none; background: var(--paper); padding: 24px 22px; }
+.steps li::before { counter-increment: s; content: counter(s); width: 38px; height: 38px; border-radius: 50%; background: var(--enji); color: #fff; font-family: var(--serif); font-size: 17px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.steps b { font-family: var(--serif); font-size: 18px; display: block; margin-bottom: 6px; }
+.steps span { font-size: 14.5px; color: var(--ink3); }
+.steps.light li { background: var(--porcelain); }
+.steps .tag-kari, .howto .tag-kari { font-size: 11px; color: var(--enji); }
+
+/* 代表から */
+.message { display: grid; grid-template-columns: 380px 1fr; gap: 56px; align-items: center; }
+.message .ph { aspect-ratio: 4 / 5; }
+.message blockquote { margin: 0 0 20px; font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1.7; }
+.message p { color: var(--ink3); }
+.message .who { font-size: 14px; color: var(--muted); }
+
+/* 相談の帯 */
+.cta { background: var(--enji-pale); padding: 64px 0; }
+.cta .wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.cta h2 { font-size: 26px; }
+.cta p { margin: 6px 0 0; color: var(--ink3); font-size: 15px; }
+.cta .btn-white { background: var(--enji); color: #fff; }
+
+/* 下層ページの見出し */
+.page-head { background: var(--porcelain); padding: 64px 0 52px; }
+.page-head h1 { font-size: 36px; margin-bottom: 10px; }
+.page-head p { color: var(--muted); margin: 0; max-width: 40em; }
+.crumb { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+.crumb a { color: var(--muted); }
+.page-head:not(.has-ph) + .sec:not(.sec-sand):not(.sec-ink) { padding-top: 16px; }
+
+/* ワインのカード */
+.wines { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.wine { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 24px; background: var(--paper); }
+.wine .ph { aspect-ratio: 3 / 4; }
+.wine h3 { font-size: 21px; margin-bottom: 4px; }
+.wine .kind { display: inline-block; font-size: 12.5px; color: var(--enji); background: var(--enji-pale); padding: 0 10px; border-radius: 999px; margin: 0 0 12px; }
+.wine dl { display: grid; grid-template-columns: 6em 1fr; gap: 4px 12px; margin: 0 0 14px; font-size: 14px; }
+.wine dt { color: var(--muted); }
+.wine dd { margin: 0; color: var(--ink3); }
+.wine .dl { font-size: 13.5px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; }
+.filters button { font-family: var(--sans); font-size: 13.5px; padding: 6px 18px; border: 1px solid var(--rule); background: #fff; color: var(--ink3); border-radius: 999px; cursor: pointer; }
+.filters button[aria-pressed="true"] { border-color: var(--enji); background: var(--enji); color: #fff; font-weight: 700; }
+.quality { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.quality ul { margin: 0; padding-left: 1.2em; color: var(--ink3); }
+.quality li { margin-bottom: 10px; }
+
+/* リポア */
+.lead-2col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.lead-2col .ph { aspect-ratio: 4 / 3; }
+.big-lead { font-family: var(--serif); font-weight: 800; font-size: 28px; line-height: 1.6; margin-bottom: 18px; }
+.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.points > div { background: var(--porcelain); padding: 26px 26px 10px; }
+.points h3 { font-size: 19px; margin-bottom: 8px; }
+.points p { color: var(--ink3); font-size: 15px; }
+.howto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0; margin: 0; counter-reset: h; }
+.howto li { list-style: none; }
+.howto li::before { counter-increment: h; content: counter(h); width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--enji); color: var(--enji); font-family: var(--serif); font-size: 17px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+.howto b { font-family: var(--serif); font-size: 17px; display: block; margin-bottom: 6px; }
+.howto span { font-size: 14.5px; color: var(--ink3); }
+.faq details { background: var(--paper); margin-bottom: 10px; padding: 0 24px; }
+.faq summary { cursor: pointer; padding: 18px 40px 18px 0; font-family: var(--serif); font-weight: 700; font-size: 17px; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "＋"; position: absolute; right: 0; top: 18px; color: var(--enji); font-family: var(--sans); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { color: var(--ink3); padding: 0 0 18px; margin: 0; font-size: 15px; }
+.claim-note { font-size: 13px; color: var(--ink3); background: var(--enji-pale); padding: 12px 18px; margin-top: 28px; }
+.sub-item { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; padding-top: 40px; }
+.sub-item .ph { aspect-ratio: 1 / 1; }
+
+/* 飲食店の方へ */
+.support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.support > div { background: var(--paper); padding: 26px 26px 10px; }
+.support h3 { font-size: 21px; margin-bottom: 10px; }
+.support p { color: var(--ink3); font-size: 15px; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.tool { background: #fff; }
+.tool .top { background: var(--enji); color: #fff; padding: 14px 18px; font-family: var(--serif); font-weight: 700; }
+.tool .bd { padding: 16px 18px; font-size: 14px; color: var(--ink3); }
+
+/* 会社案内 */
+table.info { width: 100%; border-collapse: collapse; font-size: 15px; }
+.info th, .info td { text-align: left; padding: 16px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.info th { width: 10em; font-weight: 500; color: var(--muted); }
+.partners { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.partners > div { background: var(--porcelain); padding: 24px 26px 10px; }
+.partners h3 { font-size: 18px; margin-bottom: 4px; }
+.partners .role { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.partners p { font-size: 14.5px; color: var(--ink3); }
+
+/* お問い合わせ */
+.contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start; }
+.field { margin-bottom: 22px; }
+.field > label, .field > .lbl { display: block; font-weight: 500; font-size: 15px; margin-bottom: 6px; }
+.req { font-size: 11.5px; color: #fff; background: var(--enji); padding: 1px 7px; margin-left: 8px; vertical-align: 2px; font-weight: 500; border-radius: 3px; }
+.opt { font-size: 12px; color: var(--muted); margin-left: 8px; font-weight: 400; }
+.field input[type=text], .field input[type=email], .field textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #cfc6c0; border-radius: 6px; background: #fff; }
+.field textarea { min-height: 150px; resize: vertical; }
+.choices { display: flex; gap: 10px; flex-wrap: wrap; }
+.choices label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #cfc6c0; padding: 10px 18px; border-radius: 999px; cursor: pointer; font-size: 15px; background: #fff; }
+.choices input { accent-color: var(--enji); }
+.choices label:has(input:checked) { border-color: var(--enji); color: var(--enji); font-weight: 700; }
+.hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.privacy-box { font-size: 13.5px; color: var(--ink3); background: var(--paper); padding: 14px 18px; margin: 8px 0 22px; }
+.after-send { background: var(--paper); padding: 28px 30px; position: sticky; top: 100px; }
+.after-send h2 { font-size: 20px; margin-bottom: 16px; }
+.after-send ol { margin: 0 0 18px; padding-left: 1.3em; color: var(--ink3); font-size: 15px; }
+.after-send li { margin-bottom: 10px; }
+.after-send .tel { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 14px; color: var(--ink3); }
+.after-send .tel b { font-family: var(--serif); font-size: 22px; color: var(--ink); display: block; }
+.sent { display: none; border: 1px solid var(--enji); background: #fff; padding: 18px 22px; margin-top: 18px; }
+.sent.show { display: block; }
+
+/* プライバシーポリシー */
+.policy { max-width: 46em; }
+.policy h2 { font-size: 20px; margin: 40px 0 12px; }
+.policy p, .policy li { color: var(--ink3); }
+.blank { background: var(--enji-pale); color: var(--enji); padding: 0 6px; }
+
+/* フッター */
+.site-foot { background: var(--ink); color: #d9cfd2; padding: 56px 0 28px; font-size: 14px; }
+.site-foot .wrap { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
+.site-foot .logo b { color: #fff; }
+.site-foot .logo small { color: #b5a9ad; }
+.site-foot a { color: #d9cfd2; text-decoration: none; }
+.site-foot a:hover { color: #fff; text-decoration: underline; }
+.site-foot ul { list-style: none; padding: 0; margin: 0; line-height: 2.2; }
+.copy { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12); padding-top: 18px; font-size: 12px; color: #b5a9ad; }
+
+/* スマートフォン */
+.menu-btn { display: none; }
+@media (max-width: 900px) {
+  .gnav { display: none; }
+  .gnav.open { display: flex; position: absolute; top: 70px; left: 0; right: 0; background: var(--porcelain); flex-direction: column; gap: 0; padding: 8px 24px 16px; border-bottom: 1px solid var(--rule); }
+  .gnav.open a { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .menu-btn { display: block; background: none; border: 1px solid var(--rule); font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .site-head .btn { display: none; }
+  .wrap { padding: 0 20px; }
+  .hero { min-height: 0; display: block; }
+  .hero-bg { position: relative; height: 300px; }
+  .hero .wrap { padding: 0; margin-top: -40px; }
+  .hero-panel { margin: 0 16px 0; padding: 28px 24px 30px; max-width: none; }
+  .hero-title { font-size: min(28px, 7vw); }
+  .hero-note { top: 12px; bottom: auto; }
+  .logo small { display: none; }
+  .menu-btn { white-space: nowrap; }
+  .duo-item { grid-template-columns: 1fr; }
+  .duo-item:nth-child(even) .ph { order: 0; }
+  .duo-item .ph { min-height: 240px; }
+  .duo-item .t { padding: 32px 20px 44px; }
+  .duo-item h2 { font-size: 23px; }
+  .sec { padding: 64px 0; }
+  .sec-head h2 { font-size: 25px; }
+  .wines, .quality, .lead-2col, .message, .partners, .contact-grid, .sub-item, .support, .tools { grid-template-columns: 1fr; gap: 24px; }
+  .flow3, .steps, .points, .howto { grid-template-columns: 1fr; gap: 14px; }
+  .wine { grid-template-columns: 110px 1fr; gap: 16px; padding: 16px; }
+  .message .ph { max-width: 280px; }
+  .page-head h1 { font-size: 28px; }
+  .site-foot .wrap { grid-template-columns: 1fr; gap: 24px; }
+  .after-send { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ===== サブページの作り込み（2版） ===== */
+/* 頭：写真を右に敷き、白磁色の板に見出し */
+.page-head { position: relative; overflow: hidden; }
+.page-head .mark { margin-bottom: 14px; }
+.page-head.has-ph { padding: 72px 0; min-height: 400px; display: flex; align-items: center; background: var(--paper); }
+.page-head.has-ph .head-ph { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; }
+.page-head.has-ph .wrap { position: relative; z-index: 1; width: 100%; }
+.page-head.has-ph .wrap > * { max-width: 520px; }
+.page-head.has-ph .wrap::before { content: ""; position: absolute; z-index: -1; left: 0; top: -36px; bottom: -36px; width: min(600px, 100%); background: var(--porcelain); }
+.page-head.has-ph .crumb, .page-head.has-ph h1, .page-head.has-ph p { padding: 0 40px; }
+.page-head.has-ph .crumb { padding-top: 4px; }
+/* 写真のない頭：白磁の器の縁のような大きな丸を薄く */
+.page-head:not(.has-ph)::after { content: ""; position: absolute; right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 50%; border: 1.5px solid rgba(139,44,60,.16); box-shadow: inset 0 0 0 28px rgba(139,44,60,.035); pointer-events: none; }
+
+/* ワイン：棚のように縦長のボトルを並べる */
+.wines { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.wine { display: block; padding: 0 0 22px; }
+.wine .ph { aspect-ratio: 3 / 4; margin-bottom: 18px; }
+.wine > div:not(.ph) { padding: 0 20px; }
+.wine h3 { font-size: 18px; min-height: 3em; }
+.wine dl { grid-template-columns: 4.5em 1fr; font-size: 13.5px; }
+
+/* 地図の場所 */
+.map-box { height: 280px; background: var(--paper); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; border: 1px dashed #cfc6c0; }
+
+@media (max-width: 900px) {
+  .page-head.has-ph { display: block; padding: 0 0 8px; min-height: 0; }
+  .page-head.has-ph .head-ph { position: relative; width: 100%; height: 220px; }
+  .page-head.has-ph .wrap { margin-top: -36px; padding: 0 16px; }
+  .page-head.has-ph .wrap::before { left: 16px; right: 16px; width: auto; top: 0; bottom: -16px; }
+  .page-head.has-ph .crumb, .page-head.has-ph h1, .page-head.has-ph p { padding: 0 20px; }
+  .page-head.has-ph .crumb { padding-top: 24px; }
+  .page-head:not(.has-ph)::after { width: 300px; height: 300px; right: -120px; top: -100px; }
+  .wines { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .wine > div:not(.ph) { padding: 0 12px; }
+  .wine h3 { font-size: 16px; }
+  .wine dl { grid-template-columns: 1fr; gap: 0; }
+  .wine dt { margin-top: 6px; }
+}

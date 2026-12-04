@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>お問い合わせ｜株式会社NEST</title>
+<meta name="description" content="東京駅八重洲口の不動産会社NEST。八重洲・日本橋エリアの店舗物件探しから契約、開業後の管理まで支えます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sample-note">提案用のサンプルです。物件・数字・写真はすべて仮のものです。</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>NEST</b><small>Global Real Estate Network</small></a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <a href="properties.html">店舗物件を探す</a>
+      <a href="company.html">サービス・会社案内</a>
+      <a href="contact.html" aria-current="page">お問い合わせ</a>
+      <a class="tel" href="tel:0366650950">03-6665-0950</a>
+    </nav>
+    <button class="menu-btn" type="button">メニュー</button>
+  </div>
+</header>
+
+<main>
+  <div class="page-head photo-head multi ph-contact">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">トップ</a>　／　お問い合わせ</p>
+      <h1>お問い合わせ</h1>
+      <p>物件が決まっていなくても大丈夫です。分かる範囲でご記入ください。2営業日以内に担当者からご連絡します。</p>
+    </div>
+    <span class="head-note">仮の画像です</span>
+  </div>
+
+  <div class="wrap form-layout">
+    <form onsubmit="return false" aria-label="お問い合わせフォーム">
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="h-sub" style="margin:0 0 14px;padding:0">ご相談の内容</legend>
+        <div class="purpose">
+          <label><input type="radio" name="purpose" checked><b>店舗を借りたい</b></label>
+          <label><input type="radio" name="purpose"><b>貸したい・管理</b></label>
+          <label><input type="radio" name="purpose"><b>売買・投資・その他</b></label>
+        </div>
+      </fieldset>
+
+      <h2 class="h-sub" style="margin-top:0">ご希望の条件</h2>
+      <div class="two">
+        <div class="field"><label for="area">希望のエリア</label><select id="area"><option>八重洲・日本橋・京橋のどこでも</option><option>八重洲</option><option>日本橋</option><option>京橋</option></select></div>
+        <div class="field"><label for="biz">業種</label><input type="text" id="biz" placeholder="例：カフェ、美容室、アパレル"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="size">希望の広さ</label><input type="text" id="size" placeholder="例：20〜30坪"></div>
+        <div class="field"><label for="open">開業の時期</label><select id="open"><option>未定</option><option>3か月以内</option><option>半年以内</option><option>1年以内</option></select></div>
+      </div>
+
+      <h2 class="h-sub">ご連絡先</h2>
+      <div class="field"><label for="name">お名前<span class="req">必須</span></label><input type="text" id="name" autocomplete="name"></div>
+      <div class="field"><label for="company">会社名・店名</label><input type="text" id="company" autocomplete="organization"></div>
+      <div class="two">
+        <div class="field"><label for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" autocomplete="email"></div>
+        <div class="field"><label for="tel">電話番号</label><input type="tel" id="tel" autocomplete="tel"><p class="hint">お電話でのご連絡を希望される場合</p></div>
+      </div>
+      <div class="field"><label for="msg">ご質問・ご要望</label><textarea id="msg" placeholder="例：今の店舗の契約が来年3月で切れるので、近くで移転先を探しています"></textarea></div>
+      <p style="font-size:13px;color:var(--muted)">送信いただいた内容は、<a href="privacy.html">個人情報の取り扱い</a>に沿って管理します。</p>
+      <button class="btn btn-ink" type="submit">この内容で送信する</button>
+    </form>
+
+    <aside class="form-side">
+      <h2>送信したあとの流れ</h2>
+      <ol>
+        <li>2営業日以内に、担当者からメールかお電話でご連絡します</li>
+        <li>条件に合う物件をご紹介します</li>
+        <li>気になる物件があれば、内見の日程を決めます</li>
+      </ol>
+      <h2>お電話でのご相談</h2>
+      <a class="tel-big" href="tel:0366650950">03-6665-0950</a>
+    </aside>
+  </div>
+
+  <section class="block mist">
+    <div class="wrap">
+      <h2 class="h-section">よくあるご質問</h2>
+      <p class="lead">お問い合わせの前に、よくいただくご質問をまとめました。</p>
+      <div class="faq">
+        <details open><summary>物件が決まっていなくても、相談できますか？</summary><p>はい、できます。「この予算でどのくらいの広さが借りられるか」「このあたりで開業できるか」といったご相談から承ります。</p></details>
+        <details><summary>相談や物件のご紹介に、費用はかかりますか？</summary><p>ご相談と物件のご紹介に費用はかかりません。ご契約が決まったときに、仲介の手数料をいただきます。くわしくは担当者からご説明します。（仮の内容です）</p></details>
+        <details><summary>内見はいつでもできますか？</summary><p>物件ごとに、貸主様とご都合を合わせて日程を決めます。平日の夕方や土曜日もご相談ください。（仮の内容です）</p></details>
+        <details><summary>事務所に行かずに相談できますか？</summary><p>お電話・メール・オンラインでもご相談いただけます。物件の資料もメールでお送りします。</p></details>
+        <details><summary>今の店舗の移転や、2店舗目の出店も相談できますか？</summary><p>はい。今のお店の契約の期限や、移転にかかる時期もうかがいながら、無理のない段取りをご提案します。</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><b>NEST</b><small>Global Real Estate Network</small></a>
+      <address>株式会社NEST<br>〒103-0028 東京都中央区八重洲1-4-5 八重洲シティビル3F<br>TEL 03-6665-0950　FAX 03-6665-0951<br>宅地建物取引業 東京都知事（2）第95579号</address>
+    </div>
+    <nav aria-label="フッターメニュー"><a href="properties.html">店舗物件を探す</a><a href="company.html">サービス・会社案内</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">個人情報の取り扱い</a></nav>
+    <p class="copy">© NEST Co., Ltd.</p>
+  </div>
+</footer>
+</body>
+</html>
