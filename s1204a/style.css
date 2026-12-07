@@ -408,3 +408,91 @@ section.block.mist { background: var(--mist); }
   .areas, .cards3, .surround { grid-template-columns: 1fr; gap: 28px; }
   .photo-head .head-meta strong { font-size: 22px; }
 }
+
+/* ===== スマホ版（12/7 作り直し：パソコン版を縦に並べるだけにしない） ===== */
+/* 見出しは行の長さをそろえ、最後の1〜2文字だけが次の行に落ちないようにする */
+h1, h2, h3, blockquote { text-wrap: balance; word-break: auto-phrase; }
+p { text-wrap: pretty; }
+.sp-bar { display: none; }
+
+@media (max-width: 760px) {
+  body { font-size: 15.5px; }
+  :root { --muted: #5f5a68; }
+  section.block { padding: 56px 0; }
+  .h-section { font-size: 23px; }
+  .h-section::before { margin-bottom: 14px; }
+  .lead { font-size: 14.5px; margin-bottom: 28px; }
+
+  /* 最初の画面：写真を上に大きく見せ、文字は下に寄せる */
+  .hero[data-layout="full"], .hero[data-layout="full"] .hero-copy { min-height: calc(100svh - 110px); }
+  .hero[data-layout="full"] .hero-copy { justify-content: flex-end; padding: 120px 20px 28px; }
+  .hero[data-layout="full"] .hero-photo::after { background: linear-gradient(180deg, rgba(37,32,45,.15) 0%, rgba(37,32,45,.35) 30%, rgba(37,32,45,.88) 62%, rgba(37,32,45,.96) 100%); }
+  .hero-photo img { object-position: 62% 30%; }
+  .hero-place { font-size: 16px; }
+  .hero-place::after { margin: 12px 0 16px; }
+  .hero h1 { font-size: 30px; margin-bottom: 16px; }
+  .hero-text { font-size: 14.5px; margin-bottom: 22px; }
+  .hero-text br { display: none; }
+  .facts { margin-bottom: 24px; }
+  .facts strong { font-size: 26px; }
+  .hero .btn-row { flex-direction: column; gap: 10px; }
+  .hero .btn-row .btn { text-align: center; padding: 15px 20px; }
+
+  /* ご相談の内容：横に指で送るカード（端に次のカードが少し見える） */
+  .ways, .cards3, .areas {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px; padding: 0 20px 18px; border-top: 0; scrollbar-width: none;
+  }
+  .ways::-webkit-scrollbar, .cards3::-webkit-scrollbar, .areas::-webkit-scrollbar { display: none; }
+  .ways > *, .cards3 > *, .areas > * { flex: 0 0 82%; scroll-snap-align: start; scroll-margin-left: 20px; }
+  .way, .way + .way { padding: 26px 22px 24px; border: 0; background: var(--mist); }
+  .way.primary { background: var(--ink); color: #ece8f2; }
+  .way.primary h3 { color: #fff; }
+  .way.primary .who { color: var(--silver); }
+  .way.primary a { color: var(--nest-on-ink); }
+  .way ul { font-size: 14.5px; }
+
+  /* 代表から：写真の場所は端から端まで、淡い色の枠に */
+  .message { gap: 26px; }
+  .portrait { max-width: none; margin: 0 -20px; aspect-ratio: 3 / 2; background: var(--rule); color: var(--muted); }
+  .message blockquote { font-size: 20px; margin-bottom: 4px; }
+
+  /* 出店までの流れ：番号を線でつなぐ */
+  .steps { border-top: 0; }
+  .steps li { padding: 0 0 24px 52px; border-bottom: 0; }
+  .steps li::before { position: absolute; left: 0; top: -2px; width: 36px; text-align: center; font-size: 26px; }
+  .steps li::after { content: ""; position: absolute; left: 17.5px; top: 34px; bottom: 6px; width: 1px; background: var(--silver); }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li:last-child::after { display: none; }
+  .steps b { font-size: 16.5px; margin-bottom: 2px; }
+
+  /* 相談の帯 */
+  .cta-band { padding: 52px 0; }
+  .cta-band h2 { font-size: 22px; }
+  .cta-band .btn-row { flex-direction: column; align-items: stretch !important; gap: 14px !important; width: 100%; }
+  .cta-band .tel-big { font-size: 32px; text-align: center; }
+  .cta-band .btn { text-align: center; padding: 15px 20px; }
+
+  /* 下層ページ */
+  .photo-head { padding: 56px 0 40px; }
+  .photo-head h1 { font-size: 28px; }
+  .page-head h1 { font-size: 27px; }
+
+  /* フッター */
+  .site-footer { padding-bottom: 104px; }
+  .site-footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+
+  /* 画面の下に出しっぱなしの相談ボタン（最初の画面を過ぎてから出す） */
+  .sp-bar {
+    display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.96); border-top: 1px solid var(--rule);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    transform: translateY(110%); transition: transform .3s ease;
+  }
+  .sp-bar.show { transform: none; }
+  .sp-bar a { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 2px; font-size: 14px; font-weight: 700; text-decoration: none; }
+  .sp-bar .call { border: 1px solid var(--ink); color: var(--ink); background: #fff; }
+  .sp-bar .ask { background: var(--ink); color: #fff; }
+}

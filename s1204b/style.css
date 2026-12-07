@@ -310,3 +310,96 @@ table.info { width: 100%; border-collapse: collapse; font-size: 15px; }
   .wine dl { grid-template-columns: 1fr; gap: 0; }
   .wine dt { margin-top: 6px; }
 }
+
+/* ===== スマホ版（12/7 作り直し：パソコン版を縦に並べるだけにしない） ===== */
+/* 見出しは行の長さをそろえ、最後の1〜2文字だけが次の行に落ちないようにする */
+h1, h2, h3, blockquote, .big-lead { text-wrap: balance; word-break: auto-phrase; }
+p { text-wrap: pretty; }
+.sp-bar { display: none; }
+
+@media (max-width: 760px) {
+  body { font-size: 15.5px; line-height: 1.85; }
+  :root { --muted: #6a5e62; }
+  .wrap { padding: 0 22px; }
+  .sec { padding: 56px 0; }
+  .sec-head { margin-bottom: 28px; }
+  .sec-head h2 { font-size: 23px; line-height: 1.55; }
+  .sec-head p { font-size: 14.5px; }
+
+  /* 最初の画面：縦長の写真を大きく見せ、板は写真に重ねる */
+  .hero-bg { height: 66svh; min-height: 400px; max-height: 560px; background-position: 68% center; }
+  .hero .wrap { margin-top: -96px; }
+  .hero-panel { margin: 0 12px; padding: 28px 24px 30px; box-shadow: 0 -12px 32px rgba(42,34,38,.12); }
+  .hero-title { font-size: 27px; line-height: 1.5; }
+  .hero-lead { font-size: 14.5px; }
+  .hero-btns { flex-direction: column; }
+  .hero-btns .btn { text-align: center; padding: 14px 20px; }
+
+  /* 写真と文字の帯：写真は端から端まで、文字の中に区切りの線 */
+  .duo-item .ph { min-height: 0; aspect-ratio: 4 / 3; }
+  .duo-item .t { padding: 30px 22px 44px; }
+  .duo-item h2 { font-size: 22px; }
+  .duo-item:nth-child(even) { background: var(--paper); }
+
+  /* 同じ形の箱を縦に積まない：横に指で送るカード（端に次のカードが少し見える） */
+  .flow3, .points, .support, .tools {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -22px; padding: 0 22px 18px; scrollbar-width: none;
+  }
+  .flow3::-webkit-scrollbar, .points::-webkit-scrollbar, .support::-webkit-scrollbar, .tools::-webkit-scrollbar { display: none; }
+  .flow3 > *, .points > *, .support > *, .tools > * { flex: 0 0 80%; scroll-snap-align: start; scroll-margin-left: 22px; }
+  .flow3 li { padding: 24px 22px 10px; border-top: 2px solid var(--enji); }
+  .flow3 .verb { font-size: 22px; }
+  .swipe-hint { display: block; font-size: 12px; color: var(--muted); margin-top: -6px; }
+
+  /* お取引の流れ・使い方：箱をやめて、番号を線でつなぐ */
+  .steps, .howto { display: block; position: relative; }
+  .steps li, .steps.light li, .howto li { background: none; padding: 0 0 26px 56px; position: relative; min-height: 38px; }
+  .steps li::before, .howto li::before { position: absolute; left: 0; top: 0; margin: 0; }
+  .steps li::after, .howto li::after { content: ""; position: absolute; left: 18.5px; top: 42px; bottom: 4px; width: 1px; background: var(--gold); }
+  .steps li:last-child, .howto li:last-child { padding-bottom: 0; }
+  .steps li:last-child::after, .howto li:last-child::after { display: none; }
+  .steps b, .howto b { font-size: 17px; margin-bottom: 2px; padding-top: 4px; }
+  .steps span, .howto span { font-size: 14.5px; }
+
+  /* 代表から：写真を端から端まで */
+  .message { gap: 26px; }
+  .message .ph { max-width: none; margin: 0 -22px; aspect-ratio: 4 / 3; }
+  .message blockquote { font-size: 21px; }
+
+  /* 相談の帯 */
+  .cta { padding: 48px 0; }
+  .cta h2 { font-size: 22px; }
+  .cta .btn { width: 100%; text-align: center; padding: 15px 20px; }
+
+  /* ワインの棚 */
+  .wines { gap: 12px; }
+  .wine { padding-bottom: 16px; }
+  .wine h3 { font-size: 15.5px; min-height: 0; margin-bottom: 8px; }
+
+  /* 下層ページの頭 */
+  .page-head { padding: 44px 0 36px; }
+  .page-head h1 { font-size: 26px; }
+  .page-head.has-ph .head-ph { height: 260px; }
+
+  /* フッター：リンクは2列に */
+  .site-foot { padding: 44px 0 24px; }
+  .site-foot .wrap { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .site-foot .wrap > div:first-child { grid-column: 1 / -1; }
+
+  /* 画面の下に出しっぱなしの相談ボタン（最初の画面を過ぎてから出す） */
+  .sp-bar {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(246,244,241,.96); border-top: 1px solid var(--rule);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    transform: translateY(110%); transition: transform .3s ease;
+  }
+  .sp-bar.show { transform: none; }
+  .sp-bar a { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; }
+  .sp-bar .call { border: 1px solid var(--enji); color: var(--enji); background: #fff; }
+  .sp-bar .ask { background: var(--enji); color: #fff; }
+  .site-foot { padding-bottom: 104px; }
+}
+@media (min-width: 761px) { .swipe-hint { display: none; } }
