@@ -29,7 +29,7 @@ nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-
 .btn.line:hover{background:var(--stone)}
 
 /* 店の前に立つ場面 */
-.walk{height:560vh;position:relative}
+.walk{height:500vh;position:relative}
 .stage{position:sticky;top:var(--head);height:calc(100vh - var(--head));height:calc(100svh - var(--head));overflow:hidden;background:var(--stone)}
 .view{position:absolute;inset:0;overflow:hidden}
 .photo{position:absolute;left:0;top:0;width:1800px;height:1344px;transform-origin:0 0;will-change:transform}
@@ -48,8 +48,10 @@ nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-
 .panel.end{left:auto;right:0;width:min(520px,42vw);padding:26px 36px 28px}
 .panel .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .panel.end p{font:900 clamp(24px,2.2vw,32px)/1.55 var(--min);word-break:auto-phrase}
+.btns.sp{display:none!important}
 .panel.off{opacity:0;visibility:hidden}
-.sm{display:none}
+.sm,.again{display:none}
+.again{font:600 14px/1.4 "IBM Plex Sans JP",sans-serif;color:inherit;border:0;cursor:pointer}
 .tag{position:absolute;right:0;top:0;background:#fff;padding:8px 18px;font-size:13px;line-height:1.6}
 
 /* 物件資料 */
@@ -90,11 +92,13 @@ footer{background:var(--ink);color:#fff;padding:44px clamp(20px,6vw,100px);font-
 
 @media(max-width:800px){
  nav a:not(.btn){display:none}nav .btn{padding:11px 16px;font-size:13px}
+ /* スマホは画面1枚分だけ使い、中が自動で動く */
+ .walk{height:auto}.stage{position:relative;top:0}
  .view{bottom:40%}.memo{display:none}.ring{stroke-width:13}
  .sign{font-size:96px}
  .panel,.panel.end{width:100%;height:40%;padding:20px 20px 16px;display:flex;flex-direction:column;justify-content:center}
  .panel p{font-size:15px;line-height:1.75}.panel .btns{margin-top:14px}.panel .btn{padding:13px 16px;font-size:14px}
- .sm{display:flex}.panel.sm p{font:600 23px/1.6 var(--pen)}.panel.sm small{font-weight:600}
+ .sm{display:flex}.btns.sp{display:flex!important}.panel .again{display:inline-block}.panel.sm p{font:600 23px/1.6 var(--pen)}.panel.sm small{font-weight:600}
  .tag{font-size:11px;padding:5px 10px}
  .sheet{grid-template-columns:1fr}
  .prop{grid-template-columns:1fr;min-height:0}.prop img{aspect-ratio:4/3;order:0!important}.prop div{padding:24px 20px 54px}
@@ -142,7 +146,7 @@ footer{background:var(--ink);color:#fff;padding:44px clamp(20px,6vw,100px);font-
     <div class="panel sm off" data-p="2" aria-hidden="true"><small class="blue">良い点</small><p class="blue">前の店の厨房が残る居抜き。内装費を抑えやすい</p></div>
     <div class="panel sm off" data-p="3" aria-hidden="true"><small class="blue">良い点</small><p class="blue">平日の昼は会社員、夜と週末は旅行の人が通ります</p></div>
     <div class="panel sm off" data-p="4" aria-hidden="true"><small class="red">気になる点</small><p class="red">内装工事を、夜間にしかできない期間があります</p></div>
-    <div class="panel end off" data-p="5"><p>良い点も、気になる点も、契約の前にすべてお伝えします。</p></div>
+    <div class="panel end off" data-p="5"><p>良い点も、気になる点も、契約の前にすべてお伝えします。</p><div class="btns sp"><a class="btn" href="#list">店舗物件を見る</a><button class="btn line again" id="again" type="button">もう一度見る</button></div></div>
   </div>
 </section>
 
@@ -184,9 +188,9 @@ footer{background:var(--ink);color:#fff;padding:44px clamp(20px,6vw,100px);font-
 
 <section class="list" id="list">
   <h2>八重洲と日本橋の、店舗物件。</h2>
-  <article class="prop"><img src="img/prop-4.jpg" alt="夕方の角地に建つ2階建ての店舗（仮の写真）"><div><h3>八重洲二丁目<br>1階と2階 56.8坪（仮）</h3><p>重飲食可</p><ul><li class="blue">角にあり、2階の席も通りから見えます</li><li class="red">料理は階段で運ぶことになります</li></ul></div></article>
-  <article class="prop"><img src="img/prop-5.jpg" alt="格子戸のある石張りの路面店（仮の写真）"><div><h3>日本橋室町<br>1階路面店 12.4坪（仮）</h3><p>物販、サロン向き</p><ul><li class="blue">格子戸をそのまま使えます</li><li class="red">飲食の営業はできません</li></ul></div></article>
-  <article class="prop"><img src="img/prop-2.jpg" alt="ガラス張りの地下の区画（仮の写真）"><div><h3>日本橋三丁目<br>地下1階 18.0坪（仮）</h3><p>物販向き、内装なし</p><ul><li class="blue">内装を一から決められます</li><li class="red">地上の通りからは店が見えません</li></ul></div></article>
+  <article class="prop"><img loading="lazy" src="img/prop-4.jpg" alt="夕方の角地に建つ2階建ての店舗（仮の写真）"><div><h3>八重洲二丁目<br>1階と2階 56.8坪（仮）</h3><p>重飲食可</p><ul><li class="blue">角にあり、2階の席も通りから見えます</li><li class="red">料理は階段で運ぶことになります</li></ul></div></article>
+  <article class="prop"><img loading="lazy" src="img/prop-5.jpg" alt="格子戸のある石張りの路面店（仮の写真）"><div><h3>日本橋室町<br>1階路面店 12.4坪（仮）</h3><p>物販、サロン向き</p><ul><li class="blue">格子戸をそのまま使えます</li><li class="red">飲食の営業はできません</li></ul></div></article>
+  <article class="prop"><img loading="lazy" src="img/prop-2.jpg" alt="ガラス張りの地下の区画（仮の写真）"><div><h3>日本橋三丁目<br>地下1階 18.0坪（仮）</h3><p>物販向き、内装なし</p><ul><li class="blue">内装を一から決められます</li><li class="red">地上の通りからは店が見えません</li></ul></div></article>
 </section>
 
 <section class="boss" id="boss"><div>
@@ -220,23 +224,38 @@ footer{background:var(--ink);color:#fff;padding:44px clamp(20px,6vw,100px);font-
     sign.style.transform='matrix3d('+[a/w,c/w,0,g/w,b/h,e/h,0,k/h,0,0,1,0,x0,y0,0,1].join(',')+')';
   })();
   // 立ち位置：[進み具合, 横, 縦, 寄り]
-  var big=[[0,690,300,1.62],[.1,690,300,1.62],[.24,860,360,1.4],[.4,850,780,1.4],[.57,1400,820,1.5],[.74,640,1000,1.4],[.9,900,640,1],[1,900,640,1]];
-  var small=[[0,652,270,1.2],[.1,652,270,1.2],[.24,652,290,1.2],[.4,720,810,1.25],[.57,1500,800,1.6],[.74,420,1010,1.4],[.9,760,640,1],[1,760,640,1]];
-  var steps=[.17,.33,.5,.67,.84];
+  var big=[[0,690,300,1.62],[.02,690,300,1.62],[.17,860,360,1.4],[.35,850,780,1.4],[.53,1400,820,1.5],[.71,640,1000,1.4],[.88,900,640,1],[1,900,640,1]];
+  // スマホ：[秒, 横, 縦, 寄り]。動く時間と、読むために止まる時間を交互に置く
+  var small=[[0,652,270,1],[.4,652,270,1],[2.6,652,280,1.2],[4.8,652,280,1.2],[5.8,720,810,1.25],[7.3,720,810,1.25],[8.3,1500,800,1.6],[9.8,1500,800,1.6],[10.8,420,1010,1.4],[12.3,420,1010,1.4],[13.5,760,640,1],[14,760,640,1]];
+  var smallSteps=[2.8,5.3,7.8,10.3,12.8],END=14,time=0,last=0;
+  var steps=[.15,.28,.46,.64,.82];
   function draw(){
     var r=walk.getBoundingClientRect(),p=Math.min(1,Math.max(0,(head-r.top)/(r.height-(innerHeight-head))));
-    var K=innerWidth<=800?small:big,i=0;while(i<K.length-2&&p>K[i+1][0])i++;
+    var sp=innerWidth<=800;if(sp)p=time;
+    var K=sp?small:big,i=0;while(i<K.length-2&&p>K[i+1][0])i++;
     var A=K[i],B=K[i+1],t=(p-A[0])/(B[0]-A[0]);t=t*t*(3-2*t);
     var m=function(n){return A[n]+(B[n]-A[n])*t},vw=view.clientWidth,vh=view.clientHeight,s=Math.max(vw/W,vh/H)*m(3);
     // 最後は、下の書き込みが必ず入る高さまで下げる
-    var fy=m(2);if(p>.74&&innerWidth>800)fy+=(Math.max(640,1195-vh/s/2)-fy)*Math.min(1,(p-.74)/.16);
+    var fy=m(2);if(p>.71&&innerWidth>800)fy+=(Math.max(640,1195-vh/s/2)-fy)*Math.min(1,(p-.71)/.17);
     var x=Math.min(0,Math.max(vw-W*s,vw/2-m(1)*s)),y=Math.min(0,Math.max(vh-H*s,vh/2-fy*s));
     photo.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
-    var n=steps.filter(function(v){return p>=v}).length;
+    var n=(sp?smallSteps:steps).filter(function(v){return p>=v}).length;
     all('[data-s]').forEach(function(e){e.classList.toggle('on',+e.dataset.s<=n)});
     all('[data-p]').forEach(function(e){e.classList.toggle('off',+e.dataset.p!==n)});
   }
-  addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+  addEventListener('scroll',function(){if(innerWidth>800)draw()},{passive:true});addEventListener('resize',draw);draw();
+  // スマホの自動再生。画面の外に出ている間は止まる。スクロールは妨げない
+  function tick(now){
+    var dt=Math.min(.1,(now-last)/1000);last=now;
+    if(innerWidth<=800&&time<END&&walk.getBoundingClientRect().bottom>head+80){time=Math.min(END,time+dt);draw()}
+    requestAnimationFrame(tick);
+  }
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){time=END;draw()}
+  $('#again').addEventListener('click',function(){time=0;draw()});
+  function start(){requestAnimationFrame(function(n){last=n;tick(n)})}
+  // 最初の写真と書体がそろったら始める。遅いときも1.5秒で始める
+  var hero=photo.querySelector('img'),ready=Promise.all([hero&&hero.decode?hero.decode().catch(function(){}):0,document.fonts?document.fonts.ready:0]);
+  Promise.race([ready,new Promise(function(r){setTimeout(r,1500)})]).then(start);
 })();
 </script>
 </body>
