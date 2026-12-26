@@ -50,7 +50,7 @@ nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-
 .panel.end p{font:900 clamp(24px,2.2vw,32px)/1.55 var(--min);word-break:auto-phrase}
 .btns.sp{display:none!important}
 .panel.off{opacity:0;visibility:hidden}
-.sm,.again{display:none}
+.note,.lead,.again{display:none}
 .again{font:600 14px/1.4 "IBM Plex Sans JP",sans-serif;color:inherit;border:0;cursor:pointer}
 .tag{position:absolute;right:0;top:0;background:#fff;padding:8px 18px;font-size:13px;line-height:1.6}
 
@@ -98,7 +98,15 @@ footer{background:var(--ink);color:#fff;padding:44px clamp(20px,6vw,100px);font-
  .sign{font-size:96px}
  .panel,.panel.end{width:100%;height:40%;padding:20px 20px 16px;display:flex;flex-direction:column;justify-content:center}
  .panel p{font-size:15px;line-height:1.75}.panel .btns{margin-top:14px}.panel .btn{padding:13px 16px;font-size:14px}
- .sm{display:flex}.btns.sp{display:flex!important}.panel .again{display:inline-block}.panel.sm p{font:600 23px/1.6 var(--pen)}.panel.sm small{font-weight:600}
+ .btns.sp{display:flex!important}.panel .again{display:inline-block}
+ .panel{transition:opacity .25s .25s,visibility 0s .25s}.panel.off{transition:opacity .2s,visibility 0s .2s}
+ /* 囲んだ所のすぐそばに説明を出し、線でつなぐ */
+ .note{display:block;position:absolute;left:0;top:0;width:max-content;max-width:236px;background:#fff;padding:9px 14px 11px;font:600 18px/1.5 var(--pen);word-break:auto-phrase;opacity:0;transition:opacity .2s}
+ .note small{display:block;font:600 12px/1.6 "IBM Plex Sans JP",sans-serif}
+ .note[data-n="2"]{max-width:182px}
+ .lead{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .2s}
+ .lead path{fill:none;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
+ .note.on,.lead.on{opacity:1;transition:opacity .3s .45s}
  .tag{font-size:11px;padding:5px 10px}
  .sheet{grid-template-columns:1fr}
  .prop{grid-template-columns:1fr;min-height:0}.prop img{aspect-ratio:4/3;order:0!important}.prop div{padding:24px 20px 54px}
@@ -106,7 +114,7 @@ footer{background:var(--ink);color:#fff;padding:44px clamp(20px,6vw,100px);font-
  .boss h2{font-size:min(5.6vh,9.5vw)}
  .who a{grid-template-columns:1fr;gap:4px;padding:20px 0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.memo,.panel{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.memo,.panel,.note,.lead{transition:none!important}}
 </style>
 </head>
 <body>
@@ -136,16 +144,17 @@ footer{background:var(--ink);color:#fff;padding:44px clamp(20px,6vw,100px);font-
         <div class="memo blue" data-s="3" style="left:1345px;top:535px;width:425px"><small>良い点</small>平日の昼は会社員、夜と週末は旅行の人が通ります</div>
         <div class="memo red" data-s="4" style="left:640px;top:1000px;width:440px"><small>気になる点</small>内装工事を、夜間にしかできない期間があります</div>
       </div>
+      <svg class="lead" aria-hidden="true"><path id="lead"/></svg>
+      <p class="note red" data-n="1"><small>気になる点</small>看板の色は、建物の決まりで一部制限があります</p>
+      <p class="note blue" data-n="2"><small>良い点</small>前の店の厨房が残る居抜き。内装費を抑えやすい</p>
+      <p class="note blue" data-n="3"><small>良い点</small>平日の昼は会社員、夜と週末は旅行の人が通ります</p>
+      <p class="note red" data-n="4"><small>気になる点</small>内装工事を、夜間にしかできない期間があります</p>
       <p class="tag">物件の例　八重洲一丁目 1階路面店 32.5坪（仮）</p>
     </div>
     <div class="panel" data-p="0">
       <p>店舗の物件探しから契約、開業後の管理まで。東京駅八重洲口から徒歩3分の不動産会社です。</p>
       <div class="btns"><a class="btn" href="#list">店舗物件を見る</a><a class="btn line" href="#ask">出店の相談をする</a></div>
     </div>
-    <div class="panel sm off" data-p="1" aria-hidden="true"><small class="red">気になる点</small><p class="red">看板の色は、建物の決まりで一部制限があります</p></div>
-    <div class="panel sm off" data-p="2" aria-hidden="true"><small class="blue">良い点</small><p class="blue">前の店の厨房が残る居抜き。内装費を抑えやすい</p></div>
-    <div class="panel sm off" data-p="3" aria-hidden="true"><small class="blue">良い点</small><p class="blue">平日の昼は会社員、夜と週末は旅行の人が通ります</p></div>
-    <div class="panel sm off" data-p="4" aria-hidden="true"><small class="red">気になる点</small><p class="red">内装工事を、夜間にしかできない期間があります</p></div>
     <div class="panel end off" data-p="5"><p>良い点も、気になる点も、契約の前にすべてお伝えします。</p><div class="btns sp"><a class="btn" href="#list">店舗物件を見る</a><button class="btn line again" id="again" type="button">もう一度見る</button></div></div>
   </div>
 </section>
@@ -226,8 +235,22 @@ footer{background:var(--ink);color:#fff;padding:44px clamp(20px,6vw,100px);font-
   // 立ち位置：[進み具合, 横, 縦, 寄り]
   var big=[[0,690,300,1.62],[.02,690,300,1.62],[.17,860,360,1.4],[.35,850,780,1.4],[.53,1400,820,1.5],[.71,640,1000,1.4],[.88,900,640,1],[1,900,640,1]];
   // スマホ：[秒, 横, 縦, 寄り]。動く時間と、読むために止まる時間を交互に置く
-  var small=[[0,652,270,1],[.4,652,270,1],[2.6,652,280,1.2],[4.8,652,280,1.2],[5.8,720,810,1.25],[7.3,720,810,1.25],[8.3,1500,800,1.6],[9.8,1500,800,1.6],[10.8,420,1010,1.4],[12.3,420,1010,1.4],[13.5,760,640,1],[14,760,640,1]];
-  var smallSteps=[2.8,5.3,7.8,10.3,12.8],END=14,time=0,last=0;
+  var small=[[0,652,270,1],[.4,652,270,1],[2,652,280,1.2],[4.8,652,280,1.2],[5.8,930,810,1.25],[8.6,930,810,1.25],[9.6,1500,800,1.6],[12.4,1500,800,1.6],[13.4,420,1010,1.4],[16.2,420,1010,1.4],[17.4,760,640,1],[18,760,640,1]];
+  var smallSteps=[2,5.8,9.6,13.4,17.2],leave=[4.8,8.6,12.4,16.2],END=18,time=0,last=0;
+  // 丸のふち（線の出どころ）と、説明を置く向き
+  var from=[[658,388,'下'],[852,800,'右'],[1530,874,'下'],[420,874,'上']];
+  function notes(n,x,y,s,vw,vh){
+    var k=n>=1&&n<=4&&time<leave[n-1]?n:0,lead=$('.lead');
+    all('.note').forEach(function(e){e.classList.toggle('on',+e.dataset.n===k)});
+    lead.classList.toggle('on',!!k);if(!k)return;
+    var e=$('.note[data-n="'+k+'"]'),f=from[k-1],px=x+f[0]*s,py=y+f[1]*s,w=e.offsetWidth,h=e.offsetHeight,g=k===1?54:26;
+    var l=f[2]==='右'?px+g:px-w/2,o=f[2]==='右'?py-h/2:f[2]==='下'?py+g:py-g-h;
+    l=Math.max(8,Math.min(vw-w-8,l));o=Math.max(36,Math.min(vh-h-8,o));
+    e.style.transform='translate('+l+'px,'+o+'px)';
+    var qx=f[2]==='右'?l+2:px,qy=f[2]==='右'?py:f[2]==='下'?o+2:o+h-2;
+    $('#lead').setAttribute('d','M'+px+' '+py+'L'+qx+' '+qy);
+    $('#lead').style.stroke=getComputedStyle(e).color;
+  }
   var steps=[.15,.28,.46,.64,.82];
   function draw(){
     var r=walk.getBoundingClientRect(),p=Math.min(1,Math.max(0,(head-r.top)/(r.height-(innerHeight-head))));
@@ -241,7 +264,8 @@ footer{background:var(--ink);color:#fff;padding:44px clamp(20px,6vw,100px);font-
     photo.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
     var n=(sp?smallSteps:steps).filter(function(v){return p>=v}).length;
     all('[data-s]').forEach(function(e){e.classList.toggle('on',+e.dataset.s<=n)});
-    all('[data-p]').forEach(function(e){e.classList.toggle('off',+e.dataset.p!==n)});
+    all('[data-p]').forEach(function(e){e.classList.toggle('off',+e.dataset.p!==(sp&&n<5?0:n))});
+    if(sp)notes(n,x,y,s,vw,vh);
   }
   addEventListener('scroll',function(){if(innerWidth>800)draw()},{passive:true});addEventListener('resize',draw);draw();
   // スマホの自動再生。画面の外に出ている間は止まる。スクロールは妨げない
