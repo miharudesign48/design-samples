@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>飲食店向けの中国ワインと保存栓リポア｜ペンライ株式会社（追加案サンプル）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hina+Mincho&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--day:#e6dfd6;--ink:#2a1519;--wine:#5a1226;--night:#170c0c;--skin:#f3e7da;--head:60px;--bar:28px;
+--h:calc(100vh - var(--head));--k:"Hina Mincho",serif}
+@supports(height:100svh){:root{--h:calc(100svh - var(--head))}}
+*{box-sizing:border-box}
+body{margin:0;font-synthesis:none;background:var(--night);color:var(--skin);font:400 16px/2 "Noto Sans JP",sans-serif}
+h1,h2,h3,p,ol,ul{margin:0;padding:0;font-weight:inherit}
+h1,h2,h3{font-family:var(--k);font-weight:800}
+img{display:block}
+a{color:inherit}a:focus-visible{outline:3px solid #e8a33d;outline-offset:3px}
+.note-bar{background:var(--day);color:var(--ink);text-align:center;font-size:12px;line-height:1.5;padding:5px 16px}
+header{position:sticky;top:0;z-index:9;height:var(--head);background:var(--night);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,40px)}
+.logo{font:800 22px/1 var(--k);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:28px;align-items:center;font-size:14px;line-height:1.4}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-block;background:var(--skin);color:var(--wine);font-weight:600;font-size:15px;line-height:1.4;padding:14px 22px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#fff;text-decoration:none}
+
+/* 左へ進む一日 */
+.day{position:relative}
+.stage{position:sticky;top:var(--head);height:var(--h);overflow:hidden}
+.track{position:absolute;right:0;top:0;height:100%;display:flex;flex-direction:row-reverse;will-change:transform}
+.track>*{flex:none;height:100%;position:relative}
+.pic img{height:100%;width:100%;object-fit:cover}
+.hero{width:100vw}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:100% 60%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,12,12,.62),rgba(23,12,12,0) 46%)}
+.hero h1,.hero .go{z-index:1}
+.hero h1{position:absolute;left:clamp(24px,8vw,130px);top:7%;writing-mode:vertical-rl;font-size:min(calc(var(--h)*.092),6.6vw);line-height:1.5;letter-spacing:.03em;white-space:nowrap}
+.hero .go{position:absolute;left:clamp(24px,8vw,130px);bottom:6%;display:flex;gap:18px;align-items:center;font-size:14px;line-height:1.7}
+.txt{writing-mode:vertical-rl;padding:calc(var(--h)*.09) clamp(34px,4.6vw,80px);display:flex;flex-direction:column;justify-content:flex-start;gap:0 clamp(20px,2.4vw,40px);flex-wrap:wrap;align-content:flex-start}
+.txt h2{font-size:min(calc(var(--h)*.078),62px);line-height:1.5;white-space:nowrap}
+.txt p{font-size:clamp(15px,calc(var(--h)*.0225),19px);line-height:2.15;max-height:calc(var(--h)*.6);margin-top:calc(var(--h)*.1)}
+.t15{background:#ebe8e2;color:var(--ink)}
+.t19{background:var(--wine)}
+.t23{background:var(--night)}
+.bottle{width:calc(var(--h)*.6)}
+.bottle img{height:100%;width:100%;object-fit:cover}
+.bottle{background:#ebe8e2}
+.bottle img{-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+/* ラベルの刷りは、瓶の丸みと影に合わせる */
+.bottle svg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.bottle text{font-family:var(--k);font-weight:500;text-anchor:middle;fill:#3a1a20}
+.ink{filter:blur(.35px);opacity:.88}
+.bottle p{position:absolute;left:0;right:0;bottom:4%;text-align:center;color:var(--ink);font-size:14px;line-height:1.75}
+.table{width:calc(var(--h)*1.34)}.pour{width:calc(var(--h)*.954)}.cork{width:calc(var(--h)*1.339)}
+.steps{list-style:none;margin-top:calc(var(--h)*.1);font-size:clamp(15px,calc(var(--h)*.0225),19px);line-height:2.15}
+/* 夜の写真は、最初の一枚の暗さと色みにそろえる */
+.pour img{filter:brightness(.74) contrast(1.12) sepia(.14)}
+.cork img{filter:brightness(.72) contrast(1.12) sepia(.08)}
+.table img{filter:sepia(.1) brightness(1.02)}
+.clock{position:absolute;right:clamp(14px,2.4vw,34px);bottom:18px;font:800 clamp(30px,4.4vw,58px)/1 var(--k);font-variant-numeric:tabular-nums;background:var(--night);color:var(--skin);padding:10px 16px 12px;transition:opacity .3s}
+.clock.off{opacity:0}
+
+/* 取引と会社 */
+.deal{background:var(--wine);padding:clamp(80px,10vw,150px) clamp(20px,7vw,120px)}
+.deal h2,.firm h2,.ask h2{font-size:clamp(30px,4.2vw,58px);line-height:1.5;word-break:auto-phrase;text-wrap:balance}
+.deal ol{list-style:none;margin-top:50px;display:grid;gap:0}
+.deal li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(243,231,218,.4)}
+.deal h3{font-size:clamp(21px,2.2vw,30px);line-height:1.5}
+.firm{display:grid;grid-template-columns:42fr 58fr;background:var(--day);color:var(--ink)}
+.firm img{width:100%;height:100%;object-fit:cover;min-height:80vh}
+.firm div{padding:clamp(50px,7vw,120px);align-self:center}
+.firm p{margin-top:28px;max-width:32em}
+.ask{padding:clamp(80px,11vw,170px) clamp(20px,7vw,120px)}
+.ask div{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;margin-top:36px}
+.ask .tel{font:800 clamp(34px,4.6vw,64px)/1.2 var(--k);text-decoration:none;white-space:nowrap}
+footer{padding:30px clamp(20px,7vw,120px) 50px;font-size:13px}
+
+@media(max-width:800px){
+ nav a:not(.btn){display:none}nav .btn{padding:10px 14px;font-size:13px}
+ .hero img{object-position:77% 50%}
+ .hero:after{background:linear-gradient(rgba(23,12,12,.5),rgba(23,12,12,.25) 60%,rgba(23,12,12,.8))}
+ .hero h1{left:auto;right:7vw;top:4%;font-size:min(calc(var(--h)*.086),19vw)}
+ .cork,.table{width:100vw}.cork img{object-position:70% 50%}
+ .hero .go{left:20px;right:20px;bottom:8%;font-size:13px}
+ .txt{padding-inline:calc(var(--h)*.08);padding-block:30px}
+ .clock{font-size:23px;padding:7px 10px 8px;right:10px;bottom:12px}
+ .deal li{grid-template-columns:1fr;gap:4px}
+ .firm{grid-template-columns:1fr}.firm img{min-height:0;aspect-ratio:1}
+}
+/* 動きを減らす設定の人には、自分の指で横に送る形で見せる */
+@media(prefers-reduced-motion:reduce){.stage{position:relative;top:0;overflow-x:auto;direction:rtl}.track{position:relative;width:max-content;right:auto;flex-direction:row}.track>*{direction:ltr}.clock{display:none}.day{height:auto!important}}
+</style>
+</head>
+<body>
+<div class="note-bar">提案用のサンプルです。品名、産地、お取引の条件は仮のもので、写真はAIで作った仮の画像です。</div>
+<header>
+  <a class="logo" href="#">ペンライ</a>
+  <nav aria-label="サイト内"><a href="#repour" data-go="repour">リポア</a><a href="#wine" data-go="wine">中国ワイン</a><a href="#deal">お取引の流れ</a><a href="#firm">会社案内</a><a class="btn" href="#ask">仕入れの相談をする</a></nav>
+</header>
+<main>
+<section class="day" id="day">
+  <div class="stage">
+    <div class="track" id="track">
+      <div class="hero" data-t="1170">
+        <img src="img/hero.jpg" alt="夜の飲食店のカウンターに置かれた赤ワインと料理（仮の写真）">
+        <h1>飲食店に、<br>手頃で品質の高い<br>中国ワインを。</h1>
+        <p class="go">夜の営業から次の日の仕入れまで、<br>スクロールで進みます</p>
+      </div>
+      <div class="txt t19" data-t="1200">
+        <h2>餃子にも、<br>焼き鳥にも。</h2>
+        <p>お店の料理に合う組み合わせを、一緒に考えます。<br>メニュー表のひな形と卓上POPもお付けします。</p>
+      </div>
+      <div class="pic pour" data-t="1290"><img src="img/pour-hand.jpg" alt="餃子の並ぶ席で、グラスに白ワインを注ぐ手元（仮の写真）"></div>
+      <div class="txt t23" id="repour" data-t="1380">
+        <h2>残った一本は、<br>栓をして帰る。</h2>
+        <p>保存栓リポアは、差し込むだけで<br>ボトルの中の酸素を吸い取る仕組みです。<br>機械もガスも使いません。</p>
+        <ol class="steps"><li>一、シールをはがす</li><li>二、ボトルに差し込む</li><li>三、立てて保管する</li></ol>
+      </div>
+      <div class="pic cork" data-t="1410"><img src="img/repour-hand.jpg" alt="開けたワインの瓶に保存栓を差し込む手元（仮の写真）"></div>
+      <div class="txt t15" id="wine" data-t="2340">
+        <h2>次の日の昼、<br>ワインが届く。</h2>
+        <p>中国の四つの産地から、<br>いつもの料理に合わせやすい味を選びました。<br>冷やしたまま運ぶコンテナで輸入しています。（仮）</p>
+      </div>
+      <div class="bottle"><img src="img/wine-1.jpg" alt="赤ワインの瓶（仮の写真）">
+        <svg viewBox="0 0 746 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(373 473)">
+          <g class="ink"><path d="M-54 30Q0 35 54 30M-54 34Q0 39 54 34M-54 196Q0 202 54 196" fill="none" stroke="#3a1a20" stroke-width="1"/>
+          <text font-size="50" y="112" textLength="104" lengthAdjust="spacing">寧夏</text><text font-size="15" y="150">赤</text><text font-size="11" y="222">ペンライ株式会社</text></g>
+        </g></svg><p>赤、しっかり（仮）<br>牛肉の炒めもの、焼き鳥のたれに</p></div>
+      <div class="bottle"><img src="img/wine-2.jpg" alt="白ワインの瓶（仮の写真）">
+        <svg viewBox="0 0 746 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(373 473)">
+          <g class="ink"><path d="M-54 30Q0 35 54 30M-54 34Q0 39 54 34M-54 196Q0 202 54 196" fill="none" stroke="#3a1a20" stroke-width="1"/>
+          <text font-size="50" y="112" textLength="104" lengthAdjust="spacing">山東</text><text font-size="15" y="150">白</text><text font-size="11" y="222">ペンライ株式会社</text></g>
+        </g></svg><p>白、すっきり（仮）<br>魚介の前菜、蒸し料理に</p></div>
+      <div class="bottle"><img src="img/wine-3.jpg" alt="赤ワインの瓶（仮の写真）">
+        <svg viewBox="0 0 746 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(373 473)">
+          <g class="ink"><path d="M-54 30Q0 35 54 30M-54 34Q0 39 54 34M-54 196Q0 202 54 196" fill="none" stroke="#3a1a20" stroke-width="1"/>
+          <text font-size="50" y="112" textLength="104" lengthAdjust="spacing">新疆</text><text font-size="15" y="150">赤</text><text font-size="11" y="222">ペンライ株式会社</text></g>
+        </g></svg><p>赤、ふくよか（仮）<br>羊肉の串焼き、麻婆豆腐に</p></div>
+      <div class="bottle" data-t="2400"><img src="img/wine-4.jpg" alt="白ワインの瓶（仮の写真）">
+        <svg viewBox="0 0 746 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(373 473)">
+          <g class="ink"><path d="M-54 30Q0 35 54 30M-54 34Q0 39 54 34M-54 196Q0 202 54 196" fill="none" stroke="#3a1a20" stroke-width="1"/>
+          <text font-size="50" y="112" textLength="104" lengthAdjust="spacing">河北</text><text font-size="15" y="150">白</text><text font-size="11" y="222">ペンライ株式会社</text></g>
+        </g></svg><p>白、やわらか（仮）<br>点心、天ぷらに</p></div>
+      <div class="pic table" data-t="2460"><img src="img/wine-table.jpg" alt="餃子、麻婆豆腐、焼き鳥とワインが並ぶ食卓（仮の写真）"></div>
+    </div>
+    <div class="clock off" id="clock" aria-hidden="true">19:30</div>
+  </div>
+</section>
+
+<section class="deal" id="deal">
+  <h2>まずは、お店の料理に合うか試してください。</h2>
+  <ol>
+    <li><h3>お問い合わせ</h3><p>お店の名前と、気になるワインをお知らせください。</p></li>
+    <li><h3>試飲</h3><p>料理に合うかを、お店で確かめていただけます。（仮）</p></li>
+    <li><h3>お見積り</h3><p>本数と納品の間隔に合わせて、条件をご案内します。</p></li>
+    <li><h3>納品</h3><p>メニュー表のひな形と卓上POPも、あわせてお届けします。</p></li>
+  </ol>
+</section>
+<section class="firm" id="firm">
+  <img src="img/office.jpg" alt="ワインを並べた会議室（仮の写真）" loading="lazy">
+  <div><h2>海外の作り手と、直接話して選んでいます。</h2><p>日本ではまだ知られていない良い品を、お店で使いやすい形で届ける。中国ワインとリポアは、そのために選んだ二つです。</p><p>ペンライ株式会社<br>代表取締役　王 肇元（文章は仮のものです）</p></div>
+</section>
+<section class="ask" id="ask">
+  <h2>仕入れのご相談は、お気軽に。</h2>
+  <div><a class="tel" href="tel:0355421799">03-5542-1799</a><a class="btn" href="#ask">仕入れの相談をする</a></div>
+</section>
+</main>
+<footer>ペンライ株式会社　東京都中央区八重洲1-8-17 新槇町ビル6F<br>このページは提案用のサンプルです。品名、産地、お取引の条件は仮のもので、写真はAIで作った仮の画像です。</footer>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var day=document.getElementById('day'),track=document.getElementById('track'),clock=document.getElementById('clock'),head=60,len=0,marks=[];
+  function off(e){return track.offsetWidth-e.offsetLeft-e.offsetWidth} // 右端からの距離
+  function size(){
+    len=track.offsetWidth-innerWidth;day.style.height=(len+innerHeight-head)+'px';
+    marks=[].map.call(track.querySelectorAll('[data-t]'),function(e){return[Math.min(len,Math.max(0,off(e)-innerWidth*.35)),+e.dataset.t]});
+    marks[marks.length-1][0]=len;draw();
+  }
+  function draw(){
+    var x=Math.min(len,Math.max(0,head-day.getBoundingClientRect().top));
+    track.style.transform='translateX('+x+'px)';
+    var i=0;while(i<marks.length-2&&x>marks[i+1][0])i++;
+    var a=marks[i],b=marks[i+1],t=Math.round(a[1]+(b[1]-a[1])*Math.min(1,Math.max(0,(x-a[0])/(b[0]-a[0]||1))));
+    t%=1440;clock.textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2);clock.classList.toggle('off',x<innerWidth*.15);
+  }
+  document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(ev){
+    ev.preventDefault();var e=document.getElementById(a.dataset.go);
+    scrollTo({top:day.getBoundingClientRect().top+scrollY-head+Math.min(len,off(e)),behavior:'smooth'});
+  })});
+  addEventListener('scroll',draw,{passive:true});addEventListener('resize',size);addEventListener('load',size);size();
+})();
+</script>
+</body>
+</html>
